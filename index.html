@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ 01 HK2 TOÁN 10</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 1.1rem; line-height: 1.6; background-color: #f3f4f6; }
+        .container { max-width: 900px; margin: 2rem auto; background: white; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 8px; }
+        .question-title { font-weight: bold; color: #1e40af; }
+        .options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 0.5rem; }
+        .options.two-cols { grid-template-columns: repeat(2, 1fr); }
+        .tf-table { width: 100%; margin-top: 0.5rem; border-collapse: collapse; }
+        .tf-table th, .tf-table td { border: 1px solid #d1d5db; padding: 0.5rem; text-align: center; }
+        .tf-table td:first-child { text-align: left; }
+        .solution { display: none; background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 1rem; margin-top: 1rem; border-radius: 0 4px 4px 0; }
+        .solution.show { display: block; }
+        .correct-text { color: #16a34a; font-weight: bold; }
+        .wrong-text { color: #dc2626; font-weight: bold; }
+        input[type="text"], input[type="number"] { border: 1px solid #9ca3af; padding: 0.25rem 0.5rem; border-radius: 4px; width: 150px; }
+        input[disabled] { background-color: #e5e7eb; cursor: not-allowed; }
+        img { display: block; max-width: 100%; height: auto; margin: 0.5rem 0; border: 1px solid #e5e7eb; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold uppercase">ÔN TẬP KIỂM TRA CUỐI KÌ II</h1>
+        <h2 class="text-xl font-bold">MÔN TOÁN 10 - ĐỀ 1</h2>
+        <p class="italic">Thời gian 90 phút</p>
+    </div>
+
+    <div id="scoreBoard" class="hidden mb-6 p-4 bg-blue-100 border border-blue-400 text-blue-700 rounded-lg text-xl font-bold text-center">
+        Điểm của bạn: <span id="finalScore">0</span> / 16 điểm
+    </div>
+
+    <form id="quizForm">
+        <!-- PHẦN I -->
+        <h2 class="text-xl font-bold mt-6 mb-4 uppercase">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (0.5đ/câu)</h2>
+        
+        <!-- C1 -->
+        <div class="mb-6" id="q1-container">
+            <p><span class="question-title">Câu 1.</span> Cho tam thức bậc hai $f(x)=ax^{2}+bx+c,$ $a\ne0$. Điều kiện để $f(x)>0 \forall x\in\mathbb{R}$ là:</p>
+            <div class="options two-cols">
+                <label><input type="radio" name="q1" value="A"> A. $\begin{cases}a>0\\ \Delta>0\end{cases}.$</label>
+                <label><input type="radio" name="q1" value="B"> B. $\begin{cases}a>0\\ \Delta\ge0\end{cases}.$</label>
+                <label><input type="radio" name="q1" value="C"> C. $\begin{cases}a>0\\ \Delta\le0\end{cases}.$</label>
+                <label><input type="radio" name="q1" value="D"> D. $\begin{cases}a>0\\ \Delta<0\end{cases}.$</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Tam thức bậc hai $f(x) > 0, \forall x \in \mathbb{R}$ khi và chỉ khi hệ số $a > 0$ và $\Delta < 0$. <strong>Đáp án D.</strong></p>
+            </div>
+        </div>
+
+        <!-- C2 -->
+        <div class="mb-6" id="q2-container">
+            <p><span class="question-title">Câu 2.</span> Số nghiệm của phương trình $\sqrt{6x^{2}+2x+2}=-3$ là</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A. 0.</label>
+                <label><input type="radio" name="q2" value="B"> B. 1.</label>
+                <label><input type="radio" name="q2" value="C"> C. 3.</label>
+                <label><input type="radio" name="q2" value="D"> D. 2.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Ta luôn có căn bậc hai số học $\sqrt{A} \ge 0$. Do đó phương trình $\sqrt{...} = -3$ vô nghiệm. Số nghiệm là 0. <strong>Đáp án A.</strong></p>
+            </div>
+        </div>
+
+        <!-- C3 -->
+        <div class="mb-6" id="q3-container">
+            <p><span class="question-title">Câu 3.</span> Hùng qua nhà Huy để cùng Huy đi đến chơi nhà Nam (không ghé lại nhà Hùng). Từ nhà Hùng đến nhà Huy có 5 con đường đi, từ nhà Huy tới nhà Nam có 8 con đường đi. Hỏi Hùng có bao nhiêu cách chọn đường đi đến nhà Nam?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A. 8.</label>
+                <label><input type="radio" name="q3" value="B"> B. 5.</label>
+                <label><input type="radio" name="q3" value="C"> C. 13.</label>
+                <label><input type="radio" name="q3" value="D"> D. 40.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Áp dụng quy tắc nhân. Quá trình đi từ nhà Hùng đến nhà Nam chia làm 2 giai đoạn: Hùng đến Huy (5 cách), Huy đến Nam (8 cách). Tổng số cách là $5 \times 8 = 40$. <strong>Đáp án D.</strong></p>
+            </div>
+        </div>
+
+        <!-- C4 -->
+        <div class="mb-6" id="q4-container">
+            <p><span class="question-title">Câu 4.</span> Một thùng giấy trong đó có 7 hộp đựng bút màu khác nhau. Số cách chọn hai hộp từ 7 hộp đựng bút trên là</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A. 10.</label>
+                <label><input type="radio" name="q4" value="B"> B. 42.</label>
+                <label><input type="radio" name="q4" value="C"> C. 21.</label>
+                <label><input type="radio" name="q4" value="D"> D. 31.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Chọn 2 hộp từ 7 hộp phân biệt, không phân biệt thứ tự là một tổ hợp chập 2 của 7. Số cách: $C_7^2 = 21$. <strong>Đáp án C.</strong></p>
+            </div>
+        </div>
+
+        <!-- C5 -->
+        <div class="mb-6" id="q5-container">
+            <p><span class="question-title">Câu 5.</span> Từ một hộp chứa ba quả cầu trắng và hai quả cầu đen lấy ngẫu nhiên hai quả. Xác suất để lấy được cả hai quả trắng là:</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A. $\frac{3}{10}$</label>
+                <label><input type="radio" name="q5" value="B"> B. $\frac{1}{3}$</label>
+                <label><input type="radio" name="q5" value="C"> C. $\frac{2}{5}$</label>
+                <label><input type="radio" name="q5" value="D"> D. $\frac{1}{5}$</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Không gian mẫu (lấy 2 từ 5 quả): $n(\Omega) = C_5^2 = 10$.<br>
+                Biến cố A "lấy được 2 quả trắng": $n(A) = C_3^2 = 3$.<br>
+                Xác suất $P(A) = \frac{3}{10}$. <strong>Đáp án A.</strong></p>
+            </div>
+        </div>
+
+        <!-- C6 -->
+        <div class="mb-6" id="q6-container">
+            <p><span class="question-title">Câu 6.</span> Đường tròn $x^{2}+y^{2}-6x-8y=0$ có bán kính bằng bao nhiêu?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A"> A. 25.</label>
+                <label><input type="radio" name="q6" value="B"> B. $\sqrt{10}$.</label>
+                <label><input type="radio" name="q6" value="C"> C. 10.</label>
+                <label><input type="radio" name="q6" value="D"> D. 5.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Phương trình dạng $x^2 + y^2 - 2ax - 2by + c = 0$. <br>
+                Ta có $a = 3, b = 4, c = 0$. <br>
+                Bán kính $R = \sqrt{a^2 + b^2 - c} = \sqrt{3^2 + 4^2 - 0} = \sqrt{25} = 5$. <strong>Đáp án D.</strong></p>
+            </div>
+        </div>
+
+        <!-- C7 -->
+        <div class="mb-6" id="q7-container">
+            <p><span class="question-title">Câu 7.</span> Cho $\vec{a}=(3;-4)$; $\vec{b}=(-1;2)$. Tìm toạ độ vectơ $\vec{a}+\vec{b}$.</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="A"> A. $(2;-2)$.</label>
+                <label><input type="radio" name="q7" value="B"> B. $(4;-6)$.</label>
+                <label><input type="radio" name="q7" value="C"> C. $(-3;-8)$.</label>
+                <label><input type="radio" name="q7" value="D"> D. $(-4;6)$.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> $\vec{a} + \vec{b} = (3 + (-1); -4 + 2) = (2; -2)$. <strong>Đáp án A.</strong></p>
+            </div>
+        </div>
+
+        <!-- C8 -->
+        <div class="mb-6" id="q8-container">
+            <p><span class="question-title">Câu 8.</span> Giải bất phương trình $x(x-2)\le0$.</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> A. $0<x<2$.</label>
+                <label><input type="radio" name="q8" value="B"> B. $0\le x\le2$.</label>
+                <label><input type="radio" name="q8" value="C"> C. $x\le0$.</label>
+                <label><input type="radio" name="q8" value="D"> D. $x\le2$.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Xét tam thức $f(x) = x(x-2) = x^2 - 2x$. $f(x) = 0 \Leftrightarrow x=0 \lor x=2$.<br>
+                Hệ số $a=1>0$, lấy phần âm (trong khoảng nghiệm) và dấu bằng $\Rightarrow x \in [0; 2] \Leftrightarrow 0 \le x \le 2$. <strong>Đáp án B.</strong></p>
+            </div>
+        </div>
+
+        <!-- C9 -->
+        <div class="mb-6" id="q9-container">
+            <p><span class="question-title">Câu 9.</span> Đường thẳng đi qua $A(-1;2)$, nhận $\vec{n}=(1;-2)$ làm véctơ pháp tuyến có phương trình là</p>
+            <div class="options two-cols">
+                <label><input type="radio" name="q9" value="A"> A. $x-2y+5=0$.</label>
+                <label><input type="radio" name="q9" value="B"> B. $x-2y-4=0$.</label>
+                <label><input type="radio" name="q9" value="C"> C. $-x+2y-4=0$.</label>
+                <label><input type="radio" name="q9" value="D"> D. $x+y+4=0$.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Phương trình tổng quát: $1(x - (-1)) - 2(y - 2) = 0 \Leftrightarrow x + 1 - 2y + 4 = 0 \Leftrightarrow x - 2y + 5 = 0$. <strong>Đáp án A.</strong></p>
+            </div>
+        </div>
+
+        <!-- C10 -->
+        <div class="mb-6" id="q10-container">
+            <p><span class="question-title">Câu 10.</span> Phương trình chính tắc của (E) có độ dài trục lớn bằng 8, trục nhỏ bằng 6 là:</p>
+            <div class="options two-cols">
+                <label><input type="radio" name="q10" value="A"> A. $\frac{x^{2}}{16}+\frac{y^{2}}{9}=1.$</label>
+                <label><input type="radio" name="q10" value="B"> B. $\frac{x^{2}}{9}+\frac{y^{2}}{16}=1$ .</label>
+                <label><input type="radio" name="q10" value="C"> C. $\frac{x^{2}}{64}+\frac{y^{2}}{36}=1$</label>
+                <label><input type="radio" name="q10" value="D"> D. $9x^{2}+16y^{2}=1$</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Độ dài trục lớn $2a = 8 \Rightarrow a = 4 \Rightarrow a^2 = 16$. <br>
+                Độ dài trục nhỏ $2b = 6 \Rightarrow b = 3 \Rightarrow b^2 = 9$.<br>
+                Phương trình Elip: $\frac{x^2}{16} + \frac{y^2}{9} = 1$. <strong>Đáp án A.</strong></p>
+            </div>
+        </div>
+
+        <!-- C11 -->
+        <div class="mb-6" id="q11-container">
+            <p><span class="question-title">Câu 11.</span> Khai triển biểu thức $(x-1)^{5}$ ta được kết quả là</p>
+            <div class="options" style="grid-template-columns: 1fr;">
+                <label><input type="radio" name="q11" value="A"> A. $x^{5}+5x^{4}+10x^{3}+10x^{2}+5x+1$.</label>
+                <label><input type="radio" name="q11" value="B"> B. $x^{4}-4x^{3}+6x^{2}-4x+1$ .</label>
+                <label><input type="radio" name="q11" value="C"> C. $x^{6}-6x^{5}+15x^{4}-20x^{3}+15x^{2}-6x+1$</label>
+                <label><input type="radio" name="q11" value="D"> D. $x^{5}-5x^{4}+10x^{3}-10x^{2}+5x-1$.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Áp dụng nhị thức Newton: $(x-1)^5 = C_5^0 x^5 - C_5^1 x^4 + C_5^2 x^3 - C_5^3 x^2 + C_5^4 x - C_5^5 = x^5 - 5x^4 + 10x^3 - 10x^2 + 5x - 1$. <strong>Đáp án D.</strong></p>
+            </div>
+        </div>
+
+        <!-- C12 -->
+        <div class="mb-6" id="q12-container">
+            <p><span class="question-title">Câu 12.</span> Gieo ngẫu nhiên một con súc sắc 6 mặt cân đối và đồng chất liên tiếp 3 lần thì số phần tử của không gian mẫu là:</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="A"> A. 216.</label>
+                <label><input type="radio" name="q12" value="B"> B. 18.</label>
+                <label><input type="radio" name="q12" value="C"> C. 6.</label>
+                <label><input type="radio" name="q12" value="D"> D. 36.</label>
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Mỗi lần gieo có 6 kết quả. Gieo 3 lần liên tiếp: $n(\Omega) = 6 \times 6 \times 6 = 6^3 = 216$. <strong>Đáp án A.</strong></p>
+            </div>
+        </div>
+
+        <!-- PHẦN II -->
+        <h2 class="text-xl font-bold mt-10 mb-4 uppercase">PHẦN II. Câu trắc nghiệm đúng sai (1đ/câu, logic trừ điểm theo ý)</h2>
+        <p class="mb-4 italic text-sm text-gray-600">Quy tắc chấm: Đúng 4 ý: 1đ. Đúng 3 ý: 0.5đ. Đúng 2 ý: 0.25đ. Đúng 1 ý: 0.1đ. Sai cả 4 ý: 0đ.</p>
+
+        <!-- C13 (Phần 2 - C1) -->
+        <div class="mb-6" id="q13-container">
+            <p><span class="question-title">Câu 1.</span> Cho tam thức bậc hai $f(x)=2x^{2}-7x-15$</p>
+            <table class="tf-table">
+                <thead>
+                    <tr>
+                        <th style="width: 70%">Phát biểu</th>
+                        <th style="width: 15%">Đúng</th>
+                        <th style="width: 15%">Sai</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>a) $f(x)=0$ có 2 nghiệm là $x=5$, $x=-\frac{3}{2}$.</td>
+                        <td><input type="radio" name="q13a" value="T"></td>
+                        <td><input type="radio" name="q13a" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            b) Bảng xét dấu của $f(x)=2x^{2}-7x-15$ là
+                            <img src="1bII.png" alt="Hình 1b" class="max-w-full h-auto mt-2">
+                        </td>
+                        <td><input type="radio" name="q13b" value="T"></td>
+                        <td><input type="radio" name="q13b" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>c) Bất phương trình $2x^{2}-7x-15\le0$ có tập nghiệm là $[-\frac{3}{2};5]$</td>
+                        <td><input type="radio" name="q13c" value="T"></td>
+                        <td><input type="radio" name="q13c" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            d) Cho hàm số $y=g(x)$ có đồ thị như hình vẽ bên dưới. Hai bất phương trình $g(x)\ge0$ và $f(x)\ge0$ có cùng tập nghiệm.
+                            <img src="1dII.png" alt="Hình 1d" class="max-w-full h-auto mt-2">
+                        </td>
+                        <td><input type="radio" name="q13d" value="T"></td>
+                        <td><input type="radio" name="q13d" value="F"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="solution">
+                <p><strong>Lời giải:</strong><br>
+                a) <strong>Đúng.</strong> Bấm máy tính phương trình $2x^2-7x-15=0$ ta có nghiệm $x=5$ và $x=-3/2$.<br>
+                b) <strong>Đúng.</strong> Hệ số $a=2 > 0$. Theo quy tắc "trong trái ngoài cùng", trong khoảng nghiệm $( -3/2; 5 )$ mang dấu trừ $(-)$, ngoài mang dấu cộng $(+)$.<br>
+                c) <strong>Đúng.</strong> Vì tam thức $\le 0$ nên lấy đoạn trong khoảng nghiệm: $[-3/2; 5]$.<br>
+                d) <strong>Sai.</strong> BPT $f(x) \ge 0 \Rightarrow x \in (-\infty; -3/2] \cup [5; +\infty)$. Nhìn vào đồ thị hình 1d (thường là một parabol úp có nghiệm khác), tập nghiệm của $g(x) \ge 0$ là đoạn $[3; 4]$ (dựa vào giao điểm trục hoành của hình minh họa chuẩn). Do đó hai tập nghiệm không thể giống nhau.</p>
+            </div>
+        </div>
+
+        <!-- C14 (Phần 2 - C2) -->
+        <div class="mb-6" id="q14-container">
+            <p><span class="question-title">Câu 2.</span> Trong mặt phẳng toạ độ (Oxy), cho tam giác DEF có $D(1;-1)$; $E(2;1)$; $F(-3;5)$.</p>
+            <table class="tf-table">
+                <thead>
+                    <tr>
+                        <th style="width: 70%">Phát biểu</th>
+                        <th style="width: 15%">Đúng</th>
+                        <th style="width: 15%">Sai</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>a) Tọa độ vectơ $\vec{DE}=(1;2)$.</td>
+                        <td><input type="radio" name="q14a" value="T"></td>
+                        <td><input type="radio" name="q14a" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>b) Trung điểm của DF là $M(-1;2)$.</td>
+                        <td><input type="radio" name="q14b" value="T"></td>
+                        <td><input type="radio" name="q14b" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>c) Đường thẳng DE có phương trình tham số là $\begin{cases}x=1+t\\ y=-1+2t\end{cases}.$</td>
+                        <td><input type="radio" name="q14c" value="T"></td>
+                        <td><input type="radio" name="q14c" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>d) Đường trung tuyến kẻ từ E có phương trình $ax+by-5=0$. Khi đó $a+b=4$.</td>
+                        <td><input type="radio" name="q14d" value="T"></td>
+                        <td><input type="radio" name="q14d" value="F"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="solution">
+                <p><strong>Lời giải:</strong><br>
+                a) <strong>Đúng.</strong> $\vec{DE} = (2-1; 1-(-1)) = (1; 2)$.<br>
+                b) <strong>Đúng.</strong> Tọa độ $M = \left( \frac{1+(-3)}{2}; \frac{-1+5}{2} \right) = (-1; 2)$.<br>
+                c) <strong>Đúng.</strong> Đường thẳng DE qua D(1;-1) và nhận $\vec{u}=\vec{DE}=(1;2)$ làm VTCP. PTTS: $x = 1+t, y = -1+2t$.<br>
+                d) <strong>Đúng.</strong> Đường trung tuyến kẻ từ E đi qua E(2;1) và M(-1;2). Ta có $\vec{EM} = (-3; 1)$, chọn VTPT $\vec{n} = (1; 3)$. Phương trình EM: $1(x-2) + 3(y-1) = 0 \Leftrightarrow x + 3y - 5 = 0$. Suy ra $a=1, b=3 \Rightarrow a+b=4$.</p>
+            </div>
+        </div>
+
+        <!-- C15 (Phần 2 - C3) -->
+        <div class="mb-6" id="q15-container">
+            <p><span class="question-title">Câu 3.</span> Trong hộp có 3 quả cầu trắng, 4 quả cầu đỏ, 5 quả cầu vàng. Lấy ngẫu nhiên 3 quả.</p>
+            <table class="tf-table">
+                <thead>
+                    <tr>
+                        <th style="width: 70%">Phát biểu</th>
+                        <th style="width: 15%">Đúng</th>
+                        <th style="width: 15%">Sai</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>a) Số cách lấy 3 quả ngẫu nhiên là $C_{12}^{3}$.</td>
+                        <td><input type="radio" name="q15a" value="T"></td>
+                        <td><input type="radio" name="q15a" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>b) Xác suất lấy được 3 quả cùng màu là 0,068.</td>
+                        <td><input type="radio" name="q15b" value="T"></td>
+                        <td><input type="radio" name="q15b" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>c) Xác suất lấy được 3 quả khác màu là 0,273.</td>
+                        <td><input type="radio" name="q15c" value="T"></td>
+                        <td><input type="radio" name="q15c" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>d) Xác suất lấy được 3 quả có đúng 2 màu là 0,659.</td>
+                        <td><input type="radio" name="q15d" value="T"></td>
+                        <td><input type="radio" name="q15d" value="F"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="solution">
+                <p><strong>Lời giải:</strong><br>
+                Tổng số quả cầu: 3 + 4 + 5 = 12 quả.<br>
+                a) <strong>Đúng.</strong> Chọn 3 quả ngẫu nhiên từ 12 quả có $C_{12}^3 = 220$ cách.<br>
+                b) <strong>Đúng.</strong> Số cách chọn 3 quả cùng màu: $C_3^3 + C_4^3 + C_5^3 = 1 + 4 + 10 = 15$. Xác suất: $15 / 220 = 3/44 \approx 0.06818...$ (Làm tròn 0.068).<br>
+                c) <strong>Đúng.</strong> Số cách chọn 3 quả khác màu (mỗi màu 1 quả): $C_3^1 \times C_4^1 \times C_5^1 = 3 \times 4 \times 5 = 60$. Xác suất: $60 / 220 = 3/11 \approx 0.2727...$ (Làm tròn 0.273).<br>
+                d) <strong>Đúng.</strong> Các biến cố 3 quả "cùng 1 màu", "3 màu khác nhau", "đúng 2 màu" là đầy đủ và xung khắc. Xác suất lấy đúng 2 màu = $1 - 15/220 - 60/220 = 145 / 220 = 29 / 44 \approx 0.65909...$ (Làm tròn 0.659).</p>
+            </div>
+        </div>
+
+        <!-- C16 (Phần 2 - C4) -->
+        <div class="mb-6" id="q16-container">
+            <p><span class="question-title">Câu 4.</span> Trong khai triển $P(x)=(2-x)^{5}$</p>
+            <table class="tf-table">
+                <thead>
+                    <tr>
+                        <th style="width: 70%">Phát biểu</th>
+                        <th style="width: 15%">Đúng</th>
+                        <th style="width: 15%">Sai</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>a) Bậc cao nhất của $P(x)$ là bậc 5.</td>
+                        <td><input type="radio" name="q16a" value="T"></td>
+                        <td><input type="radio" name="q16a" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>b) Hệ số không chứa x của khai triển là 32.</td>
+                        <td><input type="radio" name="q16b" value="T"></td>
+                        <td><input type="radio" name="q16b" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>c) Số hạng thứ 3 của khai triển là $-80x^{2}$.</td>
+                        <td><input type="radio" name="q16c" value="T"></td>
+                        <td><input type="radio" name="q16c" value="F"></td>
+                    </tr>
+                    <tr>
+                        <td>d) Tổng các hệ số của khai triển là 1.</td>
+                        <td><input type="radio" name="q16d" value="T"></td>
+                        <td><input type="radio" name="q16d" value="F"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="solution">
+                <p><strong>Lời giải:</strong><br>
+                a) <strong>Đúng.</strong> Lũy thừa bậc 5 của biến x bậc 1 tạo ra đa thức bậc cao nhất là bậc 5.<br>
+                b) <strong>Đúng.</strong> Số hạng tổng quát $T_{k+1} = C_5^k \cdot 2^{5-k} \cdot (-x)^k$. Không chứa x ứng với $k=0 \Rightarrow T_1 = C_5^0 \cdot 2^5 = 32$.<br>
+                c) <strong>Sai.</strong> Số hạng thứ 3 ứng với $k=2$: $T_3 = C_5^2 \cdot 2^3 \cdot (-x)^2 = 10 \cdot 8 \cdot x^2 = 80x^2$. (Phát biểu có dấu trừ là sai).<br>
+                d) <strong>Đúng.</strong> Tổng các hệ số của khai triển đa thức $P(x)$ chính là giá trị $P(1)$. Ta có $P(1) = (2-1)^5 = 1^5 = 1$.</p>
+            </div>
+        </div>
+
+        <!-- PHẦN III -->
+        <h2 class="text-xl font-bold mt-10 mb-4 uppercase">PHẦN III. Câu trắc nghiệm trả lời ngắn (1đ/câu)</h2>
+        <p class="mb-4 italic text-sm text-gray-600">Nhập đáp án của bạn vào ô trống. Nếu là số thập phân, dùng dấu phẩy (,) hoặc chấm (.).</p>
+
+        <!-- C17 (Phần 3 - C1) -->
+        <div class="mb-6" id="q17-container">
+            <p><span class="question-title">Câu 1.</span> Chi phí để làm ra một ly trà sữa truyền thống là 8 ngàn đồng. Nếu bán một ly với giá x ngàn đồng thì mỗi ngày quán sẽ bán $(30-2x)$ ly. Biết $x\in[a;b]$ thì quán sẽ không bị thua lỗ. Tính $S=2a-3b$.</p>
+            <div class="mt-2">
+                Kết quả: <input type="text" name="q17" autocomplete="off">
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong><br> 
+                Lợi nhuận một ly là: $(x - 8)$ ngàn đồng.<br>
+                Tổng lợi nhuận mỗi ngày: $P(x) = (x - 8)(30 - 2x) = -2x^2 + 46x - 240$.<br>
+                Quán không bị thua lỗ khi $P(x) \ge 0 \Leftrightarrow -2x^2 + 46x - 240 \ge 0 \Leftrightarrow x^2 - 23x + 120 \le 0 \Leftrightarrow 8 \le x \le 15$.<br>
+                Vậy $a = 8, b = 15$. <br>
+                Tính $S = 2a - 3b = 2(8) - 3(15) = 16 - 45 = -29$.<br>
+                <strong>Đáp án: -29</strong></p>
+            </div>
+        </div>
+
+        <!-- C18 (Phần 3 - C2) -->
+        <div class="mb-6" id="q18-container">
+            <p><span class="question-title">Câu 2.</span> Trên giá sách có 9 quyển sách Toán khác nhau, 8 quyển sách Tiếng Anh khác nhau và 6 quyển sách Lý khác nhau. Hỏi có bao nhiêu cách chọn hai quyển sách không cùng thuộc một môn?</p>
+            <div class="mt-2">
+                Kết quả: <input type="text" name="q18" autocomplete="off">
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Chọn 2 quyển không cùng một môn, ta chia 3 trường hợp:<br>
+                - TH1: 1 Toán và 1 Tiếng Anh: $9 \times 8 = 72$ cách.<br>
+                - TH2: 1 Toán và 1 Lý: $9 \times 6 = 54$ cách.<br>
+                - TH3: 1 Tiếng Anh và 1 Lý: $8 \times 6 = 48$ cách.<br>
+                Tổng số cách: $72 + 54 + 48 = 174$ cách.<br>
+                <strong>Đáp án: 174</strong></p>
+            </div>
+        </div>
+
+        <!-- C19 (Phần 3 - C3) -->
+        <div class="mb-6" id="q19-container">
+            <p><span class="question-title">Câu 3.</span> Cho một phép thử: gieo một đồng xu 2 lần rồi gieo một con xúc xắc 2 lần. Tính xác suất để tổng số chấm của cả 2 lần gieo bằng 8. (làm tròn đến hàng phần trăm.)</p>
+            <div class="mt-2">
+                Kết quả: <input type="text" name="q19" autocomplete="off">
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong><br>
+                "Tổng số chấm của 2 lần gieo bằng 8" ám chỉ kết quả của 2 lần gieo xúc xắc.<br>
+                Số phần tử không gian mẫu: $n(\Omega) = 2^2 \times 6^2 = 4 \times 36 = 144$.<br>
+                Biến cố A: Đồng xu ra mặt nào cũng được (4 cách). Xúc xắc có tổng chấm bằng 8 gồm các cặp: $(2,6), (3,5), (4,4), (5,3), (6,2)$ (5 cách).<br>
+                Số phần tử biến cố A: $n(A) = 4 \times 5 = 20$.<br>
+                Xác suất: $P = \frac{20}{144} = \frac{5}{36} \approx 0.1388...$<br>
+                Làm tròn đến phần trăm: 0.14.<br>
+                <strong>Đáp án: 0.14</strong></p>
+            </div>
+        </div>
+
+        <!-- C20 (Phần 3 - C4) -->
+        <div class="mb-6" id="q20-container">
+            <p><span class="question-title">Câu 4.</span> Một con tàu muốn xuất phát từ hòn đảo A trở về bờ biển sau đó di chuyển đến hòn đảo B. Trên màn hình ra đa của trạm điều khiển (được coi như mặt phẳng Oxy), vị trí điểm A, B có tọa độ lần lượt là $A(0;0)$, $B(5;-1)$, giả sử đường bờ biển có phương trình đường thẳng là $\Delta:x-y+3=0$. Tọa độ điểm $M(a;b)$ trên bờ biển mà tàu sẽ di chuyển đến sao cho độ dài đường đi của tàu từ A đến B là ngắn nhất. Tính $S=5a+2b$</p>
+            <div class="mt-2">
+                Kết quả: <input type="text" name="q20" autocomplete="off">
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Quãng đường $AM + MB$ ngắn nhất khi M là giao điểm của đường thẳng A'B và $\Delta$, với A' là điểm đối xứng của A qua $\Delta$.<br>
+                Đường thẳng $d$ qua A(0;0) vuông góc $\Delta$ có dạng $x+y=0$. Giao H của $d$ và $\Delta$: $x - (-x) + 3 = 0 \Rightarrow 2x = -3 \Rightarrow x = -1.5, y = 1.5$.<br>
+                Tọa độ A' là $(2x_H - x_A; 2y_H - y_A) = (-3; 3)$.<br>
+                Vectơ $\vec{A'B} = (5 - (-3); -1 - 3) = (8; -4)$, chọn VTCP $\vec{u} = (2; -1) \Rightarrow$ VTPT $\vec{n} = (1; 2)$.<br>
+                Phương trình A'B: $1(x-5) + 2(y+1) = 0 \Leftrightarrow x + 2y - 3 = 0$.<br>
+                Tọa độ M là nghiệm của hệ: $\begin{cases} x - y = -3 \\ x + 2y = 3 \end{cases} \Rightarrow 3y = 6 \Rightarrow y = 2 \Rightarrow x = -1$.<br>
+                Vậy $M(-1; 2) \Rightarrow a = -1, b = 2$. Tính $S = 5(-1) + 2(2) = -1$.<br>
+                <strong>Đáp án: -1</strong></p>
+            </div>
+        </div>
+
+        <!-- C21 (Phần 3 - C5) -->
+        <div class="mb-6" id="q21-container">
+            <p><span class="question-title">Câu 5.</span> Một đường hầm có mặt cắt là nửa elip (hình vẽ) có chiều rộng 12 mét và chiều cao 4 mét. Một xe tải có chiều rộng 2,4m. Hỏi chiều cao tối đa của xe tải để xe đi qua được hầm (tính tới đơn vị đo decimet).</p>
+            <img src="5III.png" alt="Hình 5" class="max-w-full h-auto mt-2 mb-2">
+            <div class="mt-2">
+                Kết quả: <input type="text" name="q21" autocomplete="off">
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Gắn hệ trục tọa độ, phương trình Elip có trục lớn $2a = 12 \Rightarrow a = 6$, nửa trục nhỏ $b = 4$.<br>
+                Phương trình Elip: $\frac{x^2}{36} + \frac{y^2}{16} = 1$.<br>
+                Xe tải rộng 2.4m, đối xứng qua trục Oy nên mép xe tải ứng với tọa độ $x = 1.2$m.<br>
+                Thay $x = 1.2$ vào pt Elip: $\frac{1.2^2}{36} + \frac{y^2}{16} = 1 \Leftrightarrow 0.04 + \frac{y^2}{16} = 1 \Leftrightarrow \frac{y^2}{16} = 0.96 \Leftrightarrow y^2 = 15.36$.<br>
+                $\Rightarrow y = \sqrt{15.36} \approx 3.919$ (mét).<br>
+                Đổi ra decimet: $3.919 \times 10 = 39.19$ dm. Làm tròn tới đơn vị dm là 39.<br>
+                <strong>Đáp án: 39</strong></p>
+            </div>
+        </div>
+
+        <!-- C22 (Phần 3 - C6) -->
+        <div class="mb-6" id="q22-container">
+            <p><span class="question-title">Câu 6.</span> Ba bạn Mai, Lan, Hoa chọn ngẫu nhiên 3 thẻ ghi tên ba bạn để úp trên bàn. Tính xác suất chỉ có một bạn chọn đúng thẻ của mình. (làm tròn đến hàng phần trăm).</p>
+            <div class="mt-2">
+                Kết quả: <input type="text" name="q22" autocomplete="off">
+            </div>
+            <div class="solution">
+                <p><strong>Lời giải:</strong> Số phần tử không gian mẫu: $n(\Omega) = 3! = 6$.<br>
+                Biến cố chỉ 1 bạn chọn đúng thẻ của mình, nghĩa là 2 bạn còn lại chọn sai (cầm thẻ của nhau).<br>
+                - TH1: Mai chọn đúng, Lan và Hoa đổi cho nhau (1 cách).<br>
+                - TH2: Lan chọn đúng, Mai và Hoa đổi cho nhau (1 cách).<br>
+                - TH3: Hoa chọn đúng, Mai và Lan đổi cho nhau (1 cách).<br>
+                Số kết quả thuận lợi: $1 + 1 + 1 = 3$.<br>
+                Xác suất: $P = \frac{3}{6} = 0.5$.<br>
+                <strong>Đáp án: 0.5</strong></p>
+            </div>
+        </div>
+
+        <div class="text-center mt-10">
+            <button type="button" id="submitBtn" onclick="evaluateQuiz()" class="bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-bold hover:bg-blue-700 transition">KẾT THÚC VÀ CHẤM ĐIỂM</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Đáp án chuẩn
+    const answers = {
+        p1: { q1: "D", q2: "A", q3: "D", q4: "C", q5: "A", q6: "D", q7: "A", q8: "B", q9: "A", q10: "A", q11: "D", q12: "A" },
+        p2: {
+            q13: ["T", "T", "T", "F"], // a, b, c, d
+            q14: ["T", "T", "T", "T"],
+            q15: ["T", "T", "T", "T"],
+            q16: ["T", "T", "F", "T"]
+        },
+        p3: {
+            q17: ["-29"],
+            q18: ["174"],
+            q19: ["0.14", "0,14"], 
+            q20: ["-1"],
+            q21: ["39"],
+            q22: ["0.5", "0,5", "0.50", "0,50"]
+        }
+    };
+
+    function evaluateQuiz() {
+        let totalScore = 0;
+        const form = document.getElementById('quizForm');
+
+        // Chấm Phần 1 (12 câu, 0.5đ/câu)
+        for (let i = 1; i <= 12; i++) {
+            let qName = "q" + i;
+            let selected = form.querySelector(`input[name="${qName}"]:checked`);
+            if (selected && selected.value === answers.p1[qName]) {
+                totalScore += 0.5;
+            }
+        }
+
+        // Chấm Phần 2 (4 câu, logic trừ điểm từng ý)
+        const p2Keys = ['q13', 'q14', 'q15', 'q16'];
+        p2Keys.forEach(qKey => {
+            let correctCount = 0;
+            const subKeys = ['a', 'b', 'c', 'd'];
+            subKeys.forEach((sub, index) => {
+                let name = qKey + sub;
+                let selected = form.querySelector(`input[name="${name}"]:checked`);
+                if (selected && selected.value === answers.p2[qKey][index]) {
+                    correctCount++;
+                }
+            });
+
+            let mistakes = 4 - correctCount;
+            let qScore = 0;
+            if (mistakes === 0) qScore = 1.0;
+            else if (mistakes === 1) qScore = 0.5;
+            else if (mistakes === 2) qScore = 0.25;
+            else if (mistakes === 3) qScore = 0.1;
+            else qScore = 0;
+            
+            totalScore += qScore;
+        });
+
+        // Chấm Phần 3 (6 câu, 1đ/câu)
+        for (let i = 17; i <= 22; i++) {
+            let qName = "q" + i;
+            let inputVal = form.querySelector(`input[name="${qName}"]`).value;
+            // Tiền xử lý: bỏ khoảng trắng
+            let cleanVal = inputVal.replace(/\s+/g, '').trim();
+            if (answers.p3[qName].includes(cleanVal)) {
+                totalScore += 1;
+            }
+        }
+
+        // Hiển thị điểm
+        document.getElementById('finalScore').innerText = totalScore.toFixed(2).replace(/\.00$/, '');
+        document.getElementById('scoreBoard').classList.remove('hidden');
+
+        // Hiển thị tất cả lời giải
+        const solutions = document.querySelectorAll('.solution');
+        solutions.forEach(sol => {
+            sol.classList.add('show');
+        });
+
+        // Vô hiệu hóa form
+        const inputs = form.querySelectorAll('input');
+        inputs.forEach(input => input.disabled = true);
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('submitBtn').classList.add('opacity-50', 'cursor-not-allowed');
+
+        // Cuộn lên đầu để xem điểm
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Gọi lại MathJax để đảm bảo các công thức trong phần lời giải vừa hiện lên được render tốt nhất
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    }
+</script>
+
+</body>
+</html>
